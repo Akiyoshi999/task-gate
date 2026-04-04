@@ -15,16 +15,16 @@
     "test": "echo \"No tests for db\""
   },
   "dependencies": {
-    "better-auth": "^1.2.7",
-    "drizzle-orm": "^0.44.0",
-    "postgres": "^3.4.5"
+    "better-auth": "1.2.7",
+    "drizzle-orm": "0.44.0",
+    "postgres": "3.4.5"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^2.4.6",
+    "@types/bcryptjs": "2.4.6",
     "@types/node": "latest",
-    "bcryptjs": "^2.4.3",
-    "dotenv": "^16.4.7",
-    "drizzle-kit": "^0.30.4",
-    "tsx": "^4.19.2"
+    "bcryptjs": "2.4.3",
+    "dotenv": "16.4.7",
+    "drizzle-kit": "0.30.4",
+    "tsx": "4.19.2"
   }
 }
