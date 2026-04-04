@@ -20,7 +20,7 @@
     "@playwright/test": "latest",
     "@types/node": "latest",
     "oxlint": "latest",
-    "tsgo": "latest",
+    "@typescript/native-preview": "latest",
     "turbo": "latest",
     "typescript": "latest"
   }
