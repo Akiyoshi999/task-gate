@@ -1,0 +1,231 @@
+openapi: 3.1.0
+info:
+  title: TaskGate API
+  version: 0.1.0
+  description: |
+    TaskGate は契約駆動 API 設計を学ぶためのサンプルアプリです。
+servers:
+  - url: http://localhost:8787
+tags:
+  - name: Health
+  - name: Tasks
+  - name: Approvals
+paths:
+  /health:
+    get:
+      tags: [Health]
+      operationId: getHealth
+      summary: API の稼働確認
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /tasks:
+    get:
+      tags: [Tasks]
+      operationId: listTasks
+      summary: タスク一覧取得
+      responses:
+        "200":
+          description: Task list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tasks]
+                properties:
+                  tasks:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Task"
+    post:
+      tags: [Tasks]
+      operationId: createTask
+      summary: タスク作成
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTaskRequest"
+      responses:
+        "201":
+          description: Task created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /approvals:
+    post:
+      tags: [Approvals]
+      operationId: requestApproval
+      summary: 承認依頼作成
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RequestApprovalRequest"
+      responses:
+        "201":
+          description: Approval requested
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalRequest"
+        "403":
+          description: Authorization error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /approvals/{approvalId}/decision:
+    post:
+      tags: [Approvals]
+      operationId: decideApproval
+      summary: 承認依頼への意思決定
+      parameters:
+        - name: approvalId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DecideApprovalRequest"
+      responses:
+        "200":
+          description: Approval updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApprovalRequest"
+        "403":
+          description: Authorization error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          const: ok
+    UserRole:
+      type: string
+      enum: [member, approver, admin]
+    TaskStatus:
+      type: string
+      enum: [draft, pending_approval, approved, rejected]
+    ApprovalStatus:
+      type: string
+      enum: [pending, approved, rejected]
+    Task:
+      type: object
+      required:
+        - id
+        - title
+        - description
+        - status
+        - createdByUserId
+        - createdAt
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          $ref: "#/components/schemas/TaskStatus"
+        createdByUserId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    ApprovalRequest:
+      type: object
+      required:
+        - id
+        - taskId
+        - requestedByUserId
+        - approverUserId
+        - status
+        - createdAt
+      properties:
+        id:
+          type: string
+        taskId:
+          type: string
+        requestedByUserId:
+          type: string
+        approverUserId:
+          type: string
+        status:
+          $ref: "#/components/schemas/ApprovalStatus"
+        comment:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        decidedAt:
+          type: string
+          format: date-time
+          nullable: true
+    CreateTaskRequest:
+      type: object
+      required: [title, description]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        description:
+          type: string
+          minLength: 1
+          maxLength: 2000
+    RequestApprovalRequest:
+      type: object
+      required: [taskId, approverUserId]
+      properties:
+        taskId:
+          type: string
+        approverUserId:
+          type: string
+        comment:
+          type: string
+          maxLength: 500
+    DecideApprovalRequest:
+      type: object
+      required: [decision]
+      properties:
+        decision:
+          type: string
+          enum: [approved, rejected]
+        comment:
+          type: string
+          maxLength: 500
+    ErrorResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+

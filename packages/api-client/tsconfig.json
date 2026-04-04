@@ -1,0 +1,10 @@
+{
+  "extends": "@task-gate/config/tsconfig/base.json",
+  "compilerOptions": {
+    "outDir": "dist"
+  },
+  "include": [
+    "src",
+    "orval.config.ts"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "task-gate",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "check": "turbo run check",
+    "test": "turbo run test",
+    "e2e": "playwright test",
+    "codegen": "turbo run codegen",
+    "db:generate": "pnpm --filter @task-gate/db db:generate",
+    "db:migrate": "pnpm --filter @task-gate/db db:migrate",
+    "db:seed": "pnpm --filter @task-gate/db db:seed"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "latest",
+    "@playwright/test": "latest",
+    "@types/node": "latest",
+    "oxlint": "latest",
+    "tsgo": "latest",
+    "turbo": "latest",
+    "typescript": "latest"
+  }
+}
+
