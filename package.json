@@ -21,6 +21,7 @@
     "@types/node": "latest",
     "@typescript/native-preview": "latest",
     "archgate": "0.27.0",
+    "lefthook": "2.1.4",
     "oxlint": "latest",
     "turbo": "latest",
     "typescript": "latest"
