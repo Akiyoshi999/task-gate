@@ -49,6 +49,10 @@
       }
     ]
   },
+  "enabledPlugins": {
+    "codex@openai-codex": true,
+    "skill-creator@claude-plugins-official": true
+  },
   "extraKnownMarketplaces": {
     "openai-codex": {
       "source": {
@@ -56,8 +60,5 @@
         "repo": "openai/codex-plugin-cc"
       }
     }
-  },
-  "enabledPlugins": {
-    "codex@openai-codex": true
   }
 }
