@@ -27,6 +27,10 @@
               {
                 "group": ["**/apps/api/**", "../../api/**", "../api/**"],
                 "message": "[ARCH-001] apps/api への直接 import は禁止です。型は @task-gate/api-client 経由で取得してください（pnpm codegen を実行）。"
+              },
+              {
+                "group": ["axios", "axios/*"],
+                "message": "[ARCH-002] axios の使用は禁止です。API 呼び出しは @task-gate/api-client 経由で行ってください。"
               }
             ]
           }

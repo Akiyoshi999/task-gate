@@ -54,5 +54,7 @@ FE が `fetch()` を直書きすると、以下の問題が生じる：
 
 ## Compliance and Enforcement
 
-`.oxlintrc.json` の `no-restricted-globals` ルールで自動検証する（`apps/web/**` に適用）。
-グローバルの `fetch` 関数呼び出しを検出してエラーを報告する。
+`.oxlintrc.json` の以下のルールで自動検証する（`apps/web/**` に適用）。
+
+- `no-restricted-globals`：グローバルの `fetch` 関数呼び出しを検出してエラーを報告する。
+- `no-restricted-imports`：`axios` および `axios/*` の import を検出してエラーを報告する。
