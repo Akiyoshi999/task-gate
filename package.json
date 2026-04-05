@@ -19,10 +19,10 @@
     "@biomejs/biome": "latest",
     "@playwright/test": "latest",
     "@types/node": "latest",
-    "oxlint": "latest",
     "@typescript/native-preview": "latest",
+    "archgate": "0.27.0",
+    "oxlint": "latest",
     "turbo": "latest",
     "typescript": "latest"
   }
 }
-
