@@ -1,37 +1,21 @@
 /// <reference path="../rules.d.ts" />
-
 export default {
   rules: {
-    "require-session-check-before-response": {
+    "auth-middleware-must-exist": {
       description:
-        "presentation 層のルートハンドラーは c.json() でレスポンスを返す前に getSession を呼ばなければならない。",
+        "apps/api/src/middleware/auth-required.ts が存在しなければならない。" +
+        "ルートへの適用確認は E2E テストが担う。",
       severity: "error",
       async check(ctx) {
-        const files = await ctx.glob("apps/api/src/presentation/**/*.ts");
-
-        for (const file of files) {
-          // health.ts は認証不要エンドポイントのため除外
-          if (file.endsWith("health.ts")) {
-            continue;
-          }
-
-          const content = await ctx.readFile(file);
-
-          const hasResponse = /c\.json\(/.test(content);
-          if (!hasResponse) {
-            continue;
-          }
-
-          const hasSessionCheck = /getSession\(/.test(content);
-          if (!hasSessionCheck) {
-            ctx.report.violation({
-              file,
-              line: 1,
-              message:
-                "このルートハンドラーは getSession() を呼ばずに c.json() でレスポンスを返しています。認証チェックを追加してください。",
-              fix: "auth.api.getSession({ headers: c.req.raw.headers }) を呼び出し、null の場合は c.json({ message: 'Unauthorized' }, 401) を返してください。",
-            });
-          }
+        const files = await ctx.glob("apps/api/src/middleware/auth-required.ts");
+        if (files.length === 0) {
+          ctx.report.violation({
+            file: "apps/api/src/middleware/auth-required.ts",
+            line: 1,
+            message:
+              "認証ミドルウェアが存在しません。" +
+              "注意: このルールは存在確認のみ。実際の適用確認は E2E テスト (tests/e2e/) が担います。",
+          });
         }
       },
     },
