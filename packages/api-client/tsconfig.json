@@ -1,6 +1,11 @@
 {
   "extends": "@task-gate/config/tsconfig/base.json",
   "compilerOptions": {
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ES2022"
+    ],
     "outDir": "dist"
   },
   "include": [

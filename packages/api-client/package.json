@@ -16,7 +16,7 @@
     "zod": "4.3.6"
   },
   "devDependencies": {
+    "@task-gate/config": "workspace:*",
     "orval": "latest"
   }
 }
-

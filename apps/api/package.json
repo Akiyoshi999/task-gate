@@ -14,10 +14,12 @@
     "@hono/node-server": "1.13.7",
     "@task-gate/db": "workspace:*",
     "better-auth": "1.5.6",
+    "drizzle-orm": "0.44.0",
     "hono": "4.7.7",
     "zod": "4.3.6"
   },
   "devDependencies": {
+    "@task-gate/config": "workspace:*",
     "@types/node": "latest",
     "dotenv": "16.4.7",
     "tsx": "4.19.2",

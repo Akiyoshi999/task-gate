@@ -20,6 +20,7 @@
     "postgres": "3.4.5"
   },
   "devDependencies": {
+    "@task-gate/config": "workspace:*",
     "@types/bcryptjs": "2.4.6",
     "@types/node": "latest",
     "bcryptjs": "2.4.3",
