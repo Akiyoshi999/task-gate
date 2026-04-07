@@ -27,6 +27,9 @@ export default defineConfig({
     input: {
       target: "../openapi/openapi.yaml",
     },
+    hooks: {
+      afterAllFilesWrite: "pnpm exec biome check --write",
+    },
     output: {
       client: "zod",
       target: "./src/generated/zod/index.ts",
