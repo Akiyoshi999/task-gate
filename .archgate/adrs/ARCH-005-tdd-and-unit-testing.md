@@ -30,6 +30,12 @@ t-wada 式 TDD の進め方：
 2. **Green**: テストが通る最小限の実装をする
 3. **Refactor**: テストを通したまま設計を改善する
 
+各テストは **AAA（Arrange-Act-Assert）** の 3 段構造で書く：
+
+- **Arrange（準備）**: テストに必要なオブジェクト・データをセットアップする
+- **Act（実行）**: テスト対象の関数・メソッドを 1 回だけ呼ぶ
+- **Assert（検証）**: 戻り値や状態変化が期待通りかを確認する
+
 このプロジェクトでもこの方針を採用し、テストの品質と開発速度の両立を図る。
 
 ## Decision
@@ -43,6 +49,20 @@ t-wada 式 TDD の進め方：
 ### Do
 
 - テストを先に書いてから実装する（Red → Green → Refactor の順を守る）
+- 各 `it` を **AAA（Arrange-Act-Assert）** の 3 段構造で書く
+  ```ts
+  it("タイトルが空のときエラーを返す", async () => {
+    // Arrange: フェイクリポジトリとサービスを準備
+    const taskRepo = createFakeTaskRepository();
+    const service = createTaskService(taskRepo);
+
+    // Act: 空タイトルで実行
+    const result = await service.createTask("", "説明", "user-1");
+
+    // Assert: 失敗を表す ok: false が返るはず
+    expect(result.ok).toBe(false);
+  });
+  ```
 - **ドメイン層・アプリケーション層** のテストには本物のオブジェクトを使う
   - フェイクリポジトリ（`Map` などを使った in-memory 実装）を使い、DB には接触しない
   - 例: `createFakeTaskRepository()` → `{ findAll: async () => [...tasks], ... }`
@@ -85,6 +105,7 @@ t-wada 式 TDD の進め方：
 自動検証なし。コードレビューで以下を確認する。
 
 - Red → Green → Refactor の順で進んでいること（PR の差分順序で確認）
+- 各 `it` が AAA の 3 段構造（Arrange / Act / Assert）になっていること
 - ドメイン層のテストでモックが多用されていないこと
 - テスト名が振る舞いを記述していること（実装詳細を書いていないこと）
 - 各 `it` が 1 つの振る舞いだけを検証していること
