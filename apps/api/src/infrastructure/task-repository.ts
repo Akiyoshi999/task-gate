@@ -14,7 +14,7 @@ export function createTaskRepository(db: Db) {
       return db.select().from(tasks).orderBy(tasks.createdAt);
     },
 
-    async findById(id: string) {
+    async findById(id: string): Promise<typeof tasks.$inferSelect | null> {
       const rows = await db.select().from(tasks).where(eq(tasks.id, id));
       return rows[0] ?? null;
     },
@@ -34,7 +34,10 @@ export function createTaskRepository(db: Db) {
       return row;
     },
 
-    async updateStatus(id: string, status: TaskStatus) {
+    async updateStatus(
+      id: string,
+      status: TaskStatus,
+    ): Promise<typeof tasks.$inferSelect | null> {
       const [row] = await db
         .update(tasks)
         .set({ status })

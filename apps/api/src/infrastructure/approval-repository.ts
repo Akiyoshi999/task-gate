@@ -1,4 +1,4 @@
-import { type Db, approvalRequests } from "@task-gate/db";
+import { approvalRequests, type Db } from "@task-gate/db";
 import { eq } from "drizzle-orm";
 import type { ApprovalStatus } from "../domain/approval.js";
 
@@ -11,7 +11,9 @@ export type NewApprovalRequest = {
 
 export function createApprovalRepository(db: Db) {
   return {
-    async findById(id: string) {
+    async findById(
+      id: string,
+    ): Promise<typeof approvalRequests.$inferSelect | null> {
       const rows = await db
         .select()
         .from(approvalRequests)
@@ -47,7 +49,7 @@ export function createApprovalRepository(db: Db) {
       id: string,
       decision: Exclude<ApprovalStatus, "pending">,
       comment: string | null,
-    ) {
+    ): Promise<typeof approvalRequests.$inferSelect | null> {
       const [row] = await db
         .update(approvalRequests)
         .set({

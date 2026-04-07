@@ -41,6 +41,9 @@ importers:
       '@hono/node-server':
         specifier: 1.13.7
         version: 1.13.7(hono@4.7.7)
+      '@task-gate/api-client':
+        specifier: workspace:*
+        version: link:../../packages/api-client
       '@task-gate/db':
         specifier: workspace:*
         version: link:../../packages/db
