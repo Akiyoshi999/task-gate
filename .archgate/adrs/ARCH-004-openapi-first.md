@@ -21,7 +21,16 @@ FE と BE が独立して開発される場合、型の不一致や暗黙の契�
 ## Decision
 
 `packages/openapi/openapi.yaml` を API 契約の唯一の正本とする（Single Source of Truth）。
-FE が使う型・関数は Orval によりこのスキーマから自動生成し、手書きしない。
+FE が使う型・クライアント関数、および BE が使うリクエストバリデーション用 Zod スキーマは
+すべて Orval によりこのスキーマから自動生成し、手書きしない。
+
+Orval の出力ターゲットは 2 つ設ける：
+
+| ターゲット | `client` | 出力先 | 用途 |
+|---|---|---|---|
+| `taskGate` | `"fetch"` | `src/generated/client.ts` ほか | `apps/web` のフェッチ関数・型 |
+| `taskGateZod` | `"zod"` | `src/generated/zod/` | `apps/api` のリクエストバリデーション |
+
 開発フローは常に「OpenAPI スキーマ変更 → `pnpm codegen` → 実装」の順とする。
 
 ## Do's and Don'ts
@@ -29,14 +38,16 @@ FE が使う型・関数は Orval によりこのスキーマから自動生成�
 ### Do
 
 - エンドポイントの追加・変更は `openapi.yaml` を先に変更する
-- 型の変更後は必ず `pnpm codegen` を実行して `@task-gate/api-client` を再生成する
+- 型・バリデーションの変更後は必ず `pnpm codegen` を実行して生成物を更新する
 - `packages/api-client/src/generated/` はコミット対象とする（生成物の差分をレビューで確認するため）
+- `apps/api` でリクエストバリデーションが必要なときは `@task-gate/api-client` の生成 Zod スキーマを使う
 
 ### Don't
 
 - `packages/api-client/src/generated/` を手書きで変更しない
 - BE の実装を先に変更して後からスキーマを合わせない
 - `orval.config.ts` を削除・無効化しない
+- `apps/api` の presentation 層で Zod スキーマを手書きしない（openapi.yaml と乖離するため）
 
 ## Consequences
 
@@ -44,14 +55,17 @@ FE が使う型・関数は Orval によりこのスキーマから自動生成�
 
 - スキーマが変わると Orval 再生成で型エラーが出て気づける
 - FE・BE の契約が一箇所に集約されてレビューしやすい
+- BE のリクエストバリデーションも自動生成されるため、スキーマとの乖離が起きない（仕様＝型＝バリデーション）
 
 ### Negative
 
 - 小さな変更でも `pnpm codegen` を実行するステップが必要
+- Zod スキーマの生成物は `apps/api` から `@task-gate/api-client` への依存が生まれる
 
 ### Risks
 
 - スキーマと実装の乖離（スキーマを変えずに実装だけ変える）が起きると意味がなくなる
+- orval の Zod 生成が OpenAPI の一部の記法（複雑な `oneOf` / `anyOf` など）を正確に変換できないケースがある。その場合はスキーマ側を調整する
 
 ## Compliance and Enforcement
 
