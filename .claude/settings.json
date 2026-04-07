@@ -1,6 +1,6 @@
 {
   "permissions": {
-    "allow": [],
+    "allow": ["Bash(pnpm --filter @task-gate/*)"],
     "deny": [
       "Bash(sudo:*)",
       "Bash(rm:*)",
@@ -53,13 +53,5 @@
     "codex@openai-codex": true,
     "skill-creator@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true
-  },
-  "extraKnownMarketplaces": {
-    "openai-codex": {
-      "source": {
-        "source": "github",
-        "repo": "openai/codex-plugin-cc"
-      }
-    }
   }
 }
